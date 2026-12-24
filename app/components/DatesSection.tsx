@@ -25,8 +25,11 @@ const GIGS: Gig[] = [
   { date: "07.11.2026", event: "Trance for Friends", venue: "La Cova, Hamburg", link: "https://ra.co/events/2555664" },
   { date: "20.11.2026", event: "Trancelator", venue: "Uebel & Gefährlich, Hamburg", link: "https://ra.co/events/2562994" },
   { date: "25.11.2026", event: "Weird Wednesday", venue: "Fundbureau, Hamburg", link: "https://weird-wednesday.ticket.io/kBScYm2h/" },
-  { date: "26.12.2026", event: "Ross Records", venue: "Club Antisistema, Bogotá", link: "https://ra.co/clubs/237230" }, // club page — Ticketlink steht aus
+  { date: "11.12.2026", event: "Moony", venue: "Mexico City" },
+  { date: "26.12.2026", event: "Ross Records", venue: "Club Antisistema, Bogotá", link: "https://www.antisistemamusicgroup.com/eventos/closing-2026" },
+  { date: "28.12.2026", event: "ROSSTREAM", venue: "Ross Records, Bogotá" }, // link pending
   { date: "31.12.2026", event: "NYE", venue: "Edelfettwerk, Hamburg" }, // link pending
+  { date: "01.01.2027", event: "Frame Presents: 3 Tage Wach", venue: "7th Heaven, Hamburg", link: "https://ra.co/events/2586627" },
 
   // ── Past-event highlights (from Notion + RA, cross-checked) ──
   { date: "20.06.2026", event: "Trance with Friends", venue: "La Cova, Hamburg" }, // link pending — 2436932 turned out to be G Spot

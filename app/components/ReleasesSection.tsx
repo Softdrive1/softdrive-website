@@ -16,6 +16,12 @@ interface Release {
 
 const RELEASES: Release[] = [
   {
+    id: "dreamworld",
+    title: "Dreamworld",
+    subtitle: "with Senna",
+    spotifyId: "76jp9Bu3OT2xBzTGtlMQbz",
+  },
+  {
     id: "how-to-save-a-life",
     title: "How To Save A Life",
     subtitle: "with DJ Tallboy & Trancemaster Krause",
@@ -67,19 +73,26 @@ const RELEASES: Release[] = [
    before it comes out. The Ditto link is a pre-save page until release day and
    turns into the smart link on its own afterwards, so only the wording flips.
    Once the track is on Spotify, move it into RELEASES with its spotifyId and
-   drop this block. */
-const UPCOMING = {
-  title: "Dreamworld",
-  artists: "Softdrive, Senna",
-  cover: "/releases/dreamworld.webp",
-  url: "https://ditto.fm/dreamworld-softdrive",
-  releaseDate: "2026-11-20",
-  releaseLabel: "20.11.2026",
-};
+   set UPCOMING back to null. Nothing renders while it is null.
+   Last used for Dreamworld:
+   { title: "Dreamworld", artists: "Softdrive, Senna",
+     cover: "/releases/dreamworld.webp",
+     url: "https://ditto.fm/dreamworld-softdrive",
+     releaseDate: "2026-11-20", releaseLabel: "20.11.2026" } */
+interface Upcoming {
+  title: string;
+  artists: string;
+  cover: string; // 600 px WebP under public/releases/
+  url: string; // Ditto pre-save link
+  releaseDate: string; // YYYY-MM-DD
+  releaseLabel: string; // DD.MM.YYYY
+}
+
+const UPCOMING: Upcoming | null = null;
 
 const NEVER_CHANGES = () => () => {};
 
-function UpcomingCard() {
+function UpcomingCard({ upcoming: UPCOMING }: { upcoming: Upcoming }) {
   /* Compared in the visitor's local time; server snapshot = not out yet,
      so SSR and first paint always agree. */
   const isOut = useSyncExternalStore(
@@ -152,13 +165,15 @@ export default function ReleasesSection() {
           whileInView="visible"
           viewport={{ once: true, margin: "-60px" }}
         >
-            <motion.div variants={itemVariants}>
-              <div className="release-card-outer">
-                <div className="release-card-inner">
-                  <UpcomingCard />
+            {UPCOMING && (
+              <motion.div variants={itemVariants}>
+                <div className="release-card-outer">
+                  <div className="release-card-inner">
+                    <UpcomingCard upcoming={UPCOMING} />
+                  </div>
                 </div>
-              </div>
-            </motion.div>
+              </motion.div>
+            )}
             {RELEASES.map((release) => (
               <motion.div key={release.id} variants={itemVariants}>
                 <div className="release-card-outer">
