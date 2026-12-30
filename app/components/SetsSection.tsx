@@ -3,8 +3,26 @@
 import { motion, type Variants } from "framer-motion";
 import SectionHeading from "./SectionHeading";
 import SoundCloudPlayer from "./SoundCloudPlayer";
+import YouTubePlayer from "./YouTubePlayer";
 
-const SETS = [
+type SetEntry = { id: string; title: string } & (
+  | { scUrl: string }
+  | { ytId: string; poster: string } // poster: 16:9 still in public/images/sets
+);
+
+const SETS: SetEntry[] = [
+  {
+    id: "rosstream-2026",
+    title: "ROSSTREAM at Ross Records, Bogotá 2026",
+    ytId: "txh7iw3z7xg",
+    poster: "/images/sets/rosstream-2026.webp",
+  },
+  {
+    id: "moony-2026",
+    title: "Softdrive at Moony, Mexico City 2026",
+    ytId: "FnBtx2Xo9kU",
+    poster: "/images/sets/moony-2026.webp",
+  },
   {
     id: "sachsentrance-2026",
     title: "Sachsentrance at Südpol 2026",
@@ -58,7 +76,11 @@ export default function SetsSection() {
             <motion.div key={set.id} variants={itemVariants}>
               <div className="release-card-outer">
                 <div className="release-card-inner">
-                  <SoundCloudPlayer url={set.scUrl} title={set.title} />
+                  {"ytId" in set ? (
+                    <YouTubePlayer videoId={set.ytId} title={set.title} poster={set.poster} />
+                  ) : (
+                    <SoundCloudPlayer url={set.scUrl} title={set.title} />
+                  )}
                 </div>
               </div>
             </motion.div>

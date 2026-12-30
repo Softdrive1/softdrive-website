@@ -9,6 +9,7 @@ type Gig = {
   event?: string;
   venue: string;
   link?: string; // ticket / event page (e.g. Resident Advisor)
+  noTickets?: boolean; // upcoming without a link: hide "Tickets soon"
 };
 
 // Single source of truth: every gig, past and upcoming. The lists below are
@@ -25,21 +26,23 @@ const GIGS: Gig[] = [
   { date: "07.11.2026", event: "Trance for Friends", venue: "La Cova, Hamburg", link: "https://ra.co/events/2555664" },
   { date: "20.11.2026", event: "Trancelator", venue: "Uebel & Gefährlich, Hamburg", link: "https://ra.co/events/2562994" },
   { date: "25.11.2026", event: "Weird Wednesday", venue: "Fundbureau, Hamburg", link: "https://weird-wednesday.ticket.io/kBScYm2h/" },
-  { date: "11.12.2026", event: "Moony", venue: "Mexico City" },
+  { date: "11.12.2026", event: "The Pleasure of Sound", venue: "Moony, Mexico City", link: "https://www.youtube.com/watch?v=FnBtx2Xo9kU&t=2621s" }, // set recording
   { date: "26.12.2026", event: "Ross Records", venue: "Club Antisistema, Bogotá", link: "https://www.antisistemamusicgroup.com/eventos/closing-2026" },
-  { date: "28.12.2026", event: "ROSSTREAM", venue: "Ross Records, Bogotá" }, // link pending
-  { date: "31.12.2026", event: "NYE", venue: "Edelfettwerk, Hamburg" }, // link pending
+  { date: "28.12.2026", event: "ROSSTREAM", venue: "Ross Records, Bogotá", link: "https://www.youtube.com/watch?v=txh7iw3z7xg" }, // set recording
+  { date: "31.12.2026", event: "NYE", venue: "Edelfettwerk, Hamburg", link: "https://xceed.me/en/hamburg/event/nye-warehouse-xxl-2027/242056/channel/acs-live-gmbh" },
+  { date: "31.12.2026", event: "NYE", venue: "Gate Club, Bogotá", noTickets: true },
   { date: "01.01.2027", event: "Frame Presents: 3 Tage Wach", venue: "7th Heaven, Hamburg", link: "https://ra.co/events/2586627" },
+  { date: "29.01.2027", event: "Glubnacht", venue: "Glimmer, Hamburg", link: "https://xceed.me/de/hamburg/venue/glimmer" }, // venue page until the event page is up
 
   // ── Past-event highlights (from Notion + RA, cross-checked) ──
   { date: "20.06.2026", event: "Trance with Friends", venue: "La Cova, Hamburg" }, // link pending — 2436932 turned out to be G Spot
   { date: "16.05.2026", event: "G Spot", venue: "Uebel & Gefährlich, Hamburg", link: "https://ra.co/events/2436932" },
   { date: "04.04.2026", event: "Oster Rave", venue: "Edelfettwerk, Hamburg", link: "https://ra.co/events/2394775" },
   { date: "19.04.2025", event: "Entrance", venue: "Tranzit, Hamburg", link: "https://ra.co/events/2150286" },
-  { date: "28.03.2026", event: "WyldHearts", venue: "Schrotty, Köln", link: "https://ra.co/events/2389279" },
+  { date: "28.03.2026", event: "WyldHearts", venue: "Schrotty, Cologne", link: "https://ra.co/events/2389279" },
   { date: "15.02.2026", event: "La Cova B-Day", venue: "La Cova, Hamburg", link: "https://ra.co/events/2362597" },
   { date: "15.11.2025", event: "Teletech", venue: "Edelfettwerk, Hamburg", link: "https://ra.co/events/2211880" },
-  { date: "03.03.2025", event: "WyldHearts", venue: "Reinecke Fuchs, Köln", link: "https://ra.co/events/2104469" },
+  { date: "03.03.2025", event: "WyldHearts", venue: "Reinecke Fuchs, Cologne", link: "https://ra.co/events/2104469" },
   { date: "14.12.2024", event: "Trance Rave XXL", venue: "Edelfettwerk, Hamburg", link: "https://ra.co/events/2047906" },
   { date: "19.07.2024", event: "TOOLOUDFORTHEROOM", venue: "Café Schöne Aussichten, Hamburg", link: "https://ra.co/events/1962745" },
   { date: "23.03.2024", event: "Trance Rave XXL", venue: "Edelfettwerk, Hamburg", link: "https://ra.co/events/1869299" },
@@ -92,6 +95,8 @@ function GigCard({ gig, past = false }: { gig: Gig; past?: boolean }) {
     ? { date: "var(--text)", title: "var(--text)", venue: "var(--text-muted)", link: "var(--accent)" }
     : { date: "#08080b", title: "#08080b", venue: "rgba(8, 8, 11, 0.55)", link: "#2b6a93" };
 
+  const showLabel = Boolean(gig.link) || (!past && !gig.noTickets);
+
   const inner = (
     <div
       className={`date-card${past ? " date-card--past" : ""} flex flex-col sm:flex-row sm:items-center`}
@@ -135,16 +140,16 @@ function GigCard({ gig, past = false }: { gig: Gig; past?: boolean }) {
         )}
       </span>
       {/* Always rendered, so every card has the same height whether or not
-          the link is in yet: upcoming says "Tickets soon", past keeps an
-          invisible placeholder. */}
+          the link is in yet: upcoming says "Tickets soon", past and
+          noTickets keep an invisible placeholder. */}
       <span
         className="font-label"
-        aria-hidden={gig.link || !past ? undefined : true}
+        aria-hidden={showLabel ? undefined : true}
         style={{
           fontSize: "13px",
           color: gig.link ? c.link : c.venue,
           whiteSpace: "nowrap",
-          visibility: gig.link || !past ? "visible" : "hidden",
+          visibility: showLabel ? "visible" : "hidden",
         }}
       >
         {gig.link ? (past ? "Event ↗" : "Tickets ↗") : past ? "Event ↗" : "Tickets soon"}

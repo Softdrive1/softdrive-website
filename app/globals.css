@@ -194,6 +194,66 @@ html[data-scrolling] .sc-frame {
   color: rgba(8, 8, 11, 0.6);
 }
 
+/* Video set — 16:9 poster that swaps to the YouTube embed on tap. */
+.yt-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #08080b;
+}
+
+.yt-frame iframe,
+.yt-poster,
+.yt-poster img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.yt-poster {
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.yt-poster img {
+  object-fit: cover;
+}
+
+.yt-poster:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+/* In the corner, not centred: the stills have a face in the middle. */
+.yt-play {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  color: #08080b;
+  background: #f4f4f4;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s ease;
+}
+
+.yt-poster:hover .yt-play {
+  transform: scale(1.06);
+}
+
+.yt-caption {
+  justify-content: space-between;
+}
+
+.yt-caption span:last-child {
+  white-space: nowrap;
+}
+
 /* Upcoming single — pre-save card. Copies the Spotify embed's geometry so
    it sits flush above it. Spotify has two layouts and so does this:
    narrow (phone) 96 px cover with 12 px inset, wide (desktop) 120 px cover
