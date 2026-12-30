@@ -31,20 +31,33 @@ const GIGS: Gig[] = [
   { date: "28.12.2026", event: "ROSSTREAM", venue: "Ross Records, Bogotá", link: "https://www.youtube.com/watch?v=txh7iw3z7xg" }, // set recording
   { date: "31.12.2026", event: "NYE", venue: "Edelfettwerk, Hamburg", link: "https://xceed.me/en/hamburg/event/nye-warehouse-xxl-2027/242056/channel/acs-live-gmbh" },
   { date: "31.12.2026", event: "NYE", venue: "Gate Club, Bogotá", noTickets: true },
-  { date: "01.01.2027", event: "Frame Presents: 3 Tage Wach", venue: "7th Heaven, Hamburg", link: "https://ra.co/events/2586627" },
   { date: "29.01.2027", event: "Glubnacht", venue: "Glimmer, Hamburg", link: "https://xceed.me/de/hamburg/venue/glimmer" }, // venue page until the event page is up
 
   // ── Past-event highlights (from Notion + RA, cross-checked) ──
   { date: "20.06.2026", event: "Trance with Friends", venue: "La Cova, Hamburg" }, // link pending — 2436932 turned out to be G Spot
   { date: "16.05.2026", event: "G Spot", venue: "Uebel & Gefährlich, Hamburg", link: "https://ra.co/events/2436932" },
   { date: "04.04.2026", event: "Oster Rave", venue: "Edelfettwerk, Hamburg", link: "https://ra.co/events/2394775" },
-  { date: "19.04.2025", event: "Entrance", venue: "Tranzit, Hamburg", link: "https://ra.co/events/2150286" },
   { date: "28.03.2026", event: "WyldHearts", venue: "Schrotty, Cologne", link: "https://ra.co/events/2389279" },
+  { date: "17.01.2026", event: "Trance with Friends", venue: "La Cova, Hamburg" },
   { date: "15.02.2026", event: "La Cova B-Day", venue: "La Cova, Hamburg", link: "https://ra.co/events/2362597" },
   { date: "15.11.2025", event: "Teletech", venue: "Edelfettwerk, Hamburg", link: "https://ra.co/events/2211880" },
+  { date: "31.10.2025", event: "G Spot", venue: "Fundbureau, Hamburg" },
+  { date: "05.09.2025", event: "Driplit", venue: "Fabrique, Hamburg" },
+  { date: "29.08.2025", event: "Clubnacht", venue: "Fundbureau, Hamburg" },
+  { date: "19.07.2025", event: "Clubnacht", venue: "Fundbureau, Hamburg" },
+  { date: "24.05.2025", event: "Entrance", venue: "Tranzit, Hamburg" },
+  { date: "09.05.2025", event: "Clubnacht", venue: "Fundbureau, Hamburg" },
+  { date: "17.04.2025", event: "G Spot", venue: "Fundbureau, Hamburg" },
+  { date: "15.03.2025", event: "Clubnacht", venue: "Fundbureau, Hamburg" },
   { date: "03.03.2025", event: "WyldHearts", venue: "Reinecke Fuchs, Cologne", link: "https://ra.co/events/2104469" },
   { date: "14.12.2024", event: "Trance Rave XXL", venue: "Edelfettwerk, Hamburg", link: "https://ra.co/events/2047906" },
-  { date: "19.07.2024", event: "TOOLOUDFORTHEROOM", venue: "Café Schöne Aussichten, Hamburg", link: "https://ra.co/events/1962745" },
+  { date: "28.12.2024", event: "Driplit", venue: "Fabrique, Hamburg" },
+  { date: "07.12.2024", event: "Powerhouse Vol. 3", venue: "Grüner Jäger, Hamburg" },
+  { date: "07.12.2024", event: "Twentythree", venue: "Lagerhalle Ottensen, Hamburg" },
+  { date: "23.11.2024", event: "Clubnacht", venue: "Fundbureau, Hamburg" },
+  { date: "08.10.2024", event: "Twentythree", venue: "Cafe Knallhart, Hamburg" },
+  { date: "10.08.2024", event: "Clubnacht", venue: "Fundbureau, Hamburg" },
+  { date: "31.03.2024", event: "Twentythree", venue: "Gleishalle, Hamburg" },
   { date: "23.03.2024", event: "Trance Rave XXL", venue: "Edelfettwerk, Hamburg", link: "https://ra.co/events/1869299" },
 ];
 
